@@ -33,7 +33,7 @@ export default function ({ parentElement, data, setTriggerValue }) {
   if (provinces && data?.provinces) {
     provinces.replaceChildren();
     data.provinces.forEach((province, index) => provinces.append(svgElement("path", {
-      d: geometryPath(province.geometry), fill: colors[index % colors.length], stroke: "#fff", "stroke-width": 1.5,
+      d: geometryPath(province.geometry), fill: `var(--map-land, ${colors[index % colors.length]})`, "stroke-width": 1.5,
     })));
   }
 

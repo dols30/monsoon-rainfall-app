@@ -1,6 +1,8 @@
 :root {
   color-scheme: light;
   --paper: #fff;
+  --surface: #fff;
+  --on-blue: white;
   --ink: #14233b;
   --secondary: #40526b;
   --muted: #586981;
@@ -11,6 +13,23 @@
   --wash: #eff5ff;
   --radius: 10px;
   --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --paper: #0e1521;
+  --surface: #172231;
+  --ink: #f1f5fc;
+  --secondary: #ced9e9;
+  --muted: #a8bad0;
+  --line: #2b394d;
+  --edge: #495d76;
+  --blue: #89bbff;
+  --on-blue: #081d36;
+  --hover: #add1ff;
+  --wash: #1b3352;
+  --map-water: #162335;
+  --map-land: #304661;
+  --map-border: #6983a2;
 }
 .stApp {
   background: var(--paper);
@@ -48,15 +67,30 @@
   align-items: center;
   gap: 8px;
 }
-.site-header {height: 76px; gap: 64px; border-bottom: 1px solid var(--line);}
+.site-header {height: 76px; gap: 24px; border-bottom: 1px solid var(--line);}
 .site-header .brand {color: var(--ink); font-size: 24px; font-weight: 700; letter-spacing: -.045em;}
 .brand .symbol {width: 34px; height: 34px; color: var(--blue);}
-.site-header nav {gap: 32px; height: 100%;}
+.site-header nav {margin-left: 40px; gap: 32px; height: 100%;}
 .site-header nav a {font-size: 15px; font-weight: 500; height: 100%; position: relative;}
 .stApp:not(:has(#stations:target)) nav a[href="#observations"],
 .stApp:has(#stations:target) nav a[href="#stations"] {color: var(--blue); box-shadow: inset 0 -2px var(--blue);}
 .notebook {margin-left: auto; font-size: 14px; font-weight: 500;}
 .notebook .symbol:last-child {width: 16px; height: 16px;}
+#theme-switch {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  color: var(--secondary);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+#theme-switch .symbol {--icon: var(--icon-moon); width: 20px; height: 20px;}
+[data-appearance="dark"] #theme-switch .symbol {--icon: var(--icon-sun);}
+#theme-switch:hover {background: var(--wash); color: var(--blue); border-color: var(--edge);}
 #observations {scroll-margin-top: 130px; margin-bottom: 8px;}
 #stations {scroll-margin-top: 32px; display: flex; align-items: center; gap: 10px;}
 #stations .symbol {color: var(--blue); width: 24px; height: 24px;}
@@ -68,14 +102,14 @@
 .st-key-observations [data-testid="stWidgetLabel"] {margin-bottom: 7px;}
 .st-key-observations [data-testid="stWidgetLabel"] p {font-size: 14px; color: var(--secondary); font-weight: 500;}
 .st-key-observations :is([data-testid="stNumberInputContainer"], [data-testid="stSelectbox"] [role="group"], [data-testid="stDateInputField"]) {
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--edge);
   border-radius: var(--radius);
   min-height: 46px;
 }
 .st-key-observations :is([data-testid="stNumberInputContainer"], [data-testid="stSelectbox"] [role="group"], [data-testid="stDateInputField"]):focus-within {
   border-color: var(--blue);
-  outline: 3px solid #215fc424;
+  outline: 3px solid color-mix(in srgb, var(--blue) 20%, transparent);
 }
 .st-key-observations :is(input, [data-type]) {color: var(--ink); font-size: 16px; font-variant-numeric: tabular-nums;}
 .st-key-observations [data-testid="stNumberInput"] input {padding-left: 14px;}
@@ -125,7 +159,7 @@
   min-height: 48px;
   padding: 0 16px;
   border: 1px solid var(--edge);
-  background: var(--paper);
+  background: var(--surface);
   color: var(--secondary);
   gap: 9px;
   transition: background-color .15s, border-color .15s;
@@ -134,8 +168,8 @@
 .stApp :is(.stButton, .stDownloadButton) button:hover {border-color: var(--blue); background: var(--wash); color: var(--blue);}
 .stApp .st-key-autofill button {background: var(--wash); border-color: transparent; min-height: 38px; color: var(--blue); padding: 0 12px;}
 .stApp .st-key-autofill button p {font-size: 14px;}
-.stApp .st-key-generate button {background: var(--blue); color: white; border-color: var(--blue);}
-.stApp .st-key-generate button:hover {background: var(--hover); color: white;}
+.stApp .st-key-generate button {background: var(--blue); color: var(--on-blue); border-color: var(--blue);}
+.stApp .st-key-generate button:hover {background: var(--hover); color: var(--on-blue);}
 .stApp .stButton button:disabled {opacity: .55; cursor: not-allowed;}
 .st-key-observations :is(.st-key-reset, .st-key-autofill) button::before {display: inline-block; --icon: var(--icon-restore);}
 .st-key-observations .st-key-autofill button::before {--icon: var(--icon-cloud-download);}
@@ -223,7 +257,7 @@
   .forecast-card {min-height: 396px; height: auto;}
   .forecast-card:has(.chance)::before {background: linear-gradient(#dceefffa, #e6f3ffac 27%, #0b213f22 44%, #0b213fce 62%, #081e39fa);}
   .forecast-landscape {object-position: 55% 65%;}
-  .site-header {gap: 32px;}
+  .site-header nav {margin-left: 8px;}
   .drivers ul {gap: 24px;}
 }
 @media (max-width: 680px) {
@@ -232,7 +266,7 @@
   .site-header .brand {font-size: 21px; gap: 6px;}
   .brand .symbol {width: 28px; height: 28px;}
   .site-header .notebook {display: none;}
-  .site-header nav {gap: 20px;}
+  .site-header nav {margin-left: auto; gap: 18px;}
   .site-header nav a {font-size: 14px;}
   .st-key-workspace {padding: 26px 0 12px;}
   .st-key-workspace > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {gap: 22px;}
@@ -281,7 +315,11 @@
   .st-key-observations .st-key-generate button::after {display: none;}
   .st-key-observations .st-key-autofill button::before {display: none;}
   .st-key-observations [role="tab"] p {font-size: 12px;}
+  .site-header {gap: 8px;}
+  .site-header .brand {font-size: 19px; gap: 4px;}
   .site-header nav {gap: 12px;}
+  .site-header nav a {font-size: 13px;}
+  #theme-switch {width: 36px; height: 36px;}
   .forecast-card {padding: 20px;}
   .forecast-place h2 {font-size: 30px;}
   .forecast-foot span {gap: 5px;}
@@ -290,3 +328,35 @@
   .st-key-observations [data-testid="stNumberInput"] button {width: 28px;}
 }
 .stApp .return {display: inline-flex; align-items: center; font-size: 15px; font-weight: 500; min-height: 40px; color: var(--blue);}
+
+/* Dusk treatment keeps the ridgeline visible under both text blocks. */
+[data-appearance="dark"] .forecast-card {background: #203854; outline: 1px solid var(--line); outline-offset: -1px;}
+[data-appearance="dark"] .forecast-place {color: white;}
+[data-appearance="dark"] .forecast-landscape {filter: saturate(1.25) brightness(.8);}
+[data-appearance="dark"] .forecast-card::before {
+  background: linear-gradient(#0d223ef5, #16335bb8 29%, #2d549336 51%, #0b213fda 74%, #07172cf7);
+}
+
+/* Streamlit popovers are mounted outside the main app. */
+[data-appearance="dark"] body {color: var(--ink); background: var(--paper);}
+[data-appearance="dark"] :is([data-testid="stSelectboxVirtualDropdown"], [data-testid="stDateInputCalendar"], [data-testid="stDateInputHeaderPickerPopover"]) {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--edge);
+}
+[data-appearance="dark"] [role="option"] {color: var(--ink);}
+[data-appearance="dark"] [role="option"]:is([data-focused], [aria-selected="true"], :hover) {background: var(--wash); color: var(--blue);}
+[data-appearance="dark"] .st-key-location button {color: var(--secondary);}
+[data-appearance="dark"] [data-testid="stDateInputField"] [data-type][data-focused] {background: var(--wash); color: var(--blue);}
+[data-appearance="dark"] .st-key-model_details summary:hover {background: var(--wash); color: var(--ink);}
+/* The read-only model grid paints its cells into a canvas with a fixed light palette. */
+[data-appearance="dark"] .stDataFrame canvas {filter: invert(1) hue-rotate(180deg) brightness(1.15) contrast(.88);}
+[data-appearance="dark"] [data-testid="stDateInputCalendar"] :is(header button, header button div, th) {color: var(--secondary);}
+[data-appearance="dark"] [data-testid="stDateInputCalendar"] [data-disabled] {color: #8597b0;}
+[data-appearance="dark"] [data-testid="stDateInputCalendar"] :is(button, [role="button"])[data-hovered] {background: var(--wash);}
+[data-appearance="dark"] [data-testid="stDateInputCalendar"] [role="button"][data-selected] {background: var(--blue); color: var(--on-blue);}
+[data-appearance="dark"] [data-testid="stAlertContainer"] p {color: var(--ink);}
+[data-appearance="dark"] [data-testid="stAlertContentError"] p {color: #ffb6b9;}
+[data-appearance="dark"] [data-testid="stAlertContentSuccess"] p {color: #96e2c3;}
+[data-appearance="dark"] [data-testid="stAlertContentInfo"] p {color: #afd5ff;}
+[data-appearance="dark"] [data-testid="stAlertContentWarning"] p {color: #ffdc9f;}

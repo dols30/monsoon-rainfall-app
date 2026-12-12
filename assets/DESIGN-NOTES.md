@@ -15,7 +15,7 @@ The station and observation date identify the input day. The forecast panel show
 
 The worksheet and forecast sit side by side above 920 px. On smaller screens, the result follows the controls and scrolls into view on submission. The station map stays open below the forecast, with a city search, zoom controls and a button list on small screens. Station selection works from the dropdown, map or list.
 
-The palette uses a white canvas, navy text and one blue accent for primary actions and selection. Controls have 10 px corners. Only the forecast and map need larger surfaces. The next-day result uses the available height of the worksheet, with light and dark overlays for legibility against the mountain image. Motion is limited to interaction feedback. Design variance 5, motion intensity 2, density 5.
+The palette uses light and dark surfaces with a blue accent for primary actions and selection. Controls have 10 px corners. Only the forecast and map need larger surfaces. The next-day result uses the available height of the worksheet, with light and dark overlays for legibility against the mountain image. Motion is limited to interaction feedback. Design variance 5, motion intensity 2, density 5.
 
 ## Assets
 
@@ -29,4 +29,4 @@ Interface icons come from Tabler Icons (MIT). The app loads them locally as CSS 
 
 ## Appearance and readability
 
-The Streamlit theme stays light across operating system preferences. Native system fonts, tabular figures and 16 px inputs keep readings legible. On phones, tab icons move above their labels. At the narrowest widths, station and date stack while related measurements stay paired.
+The header switch changes between light and dark appearances without rerunning the forecast. The first visit follows the device setting. An explicit choice is remembered in browser storage when available. The station map inherits the page palette, and the forecast image uses a darker overlay in dark mode. Native system fonts, tabular figures and 16 px inputs keep readings legible. On phones, tab icons move above their labels. At the narrowest widths, station and date stack while related measurements stay paired.

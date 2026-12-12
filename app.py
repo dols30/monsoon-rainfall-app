@@ -144,8 +144,12 @@ def render_navigation(has_stations):
             <a class="notebook" href="{NOTEBOOK}" target="_blank" rel="noopener">
                 {icon('book-2')}Kaggle notebook{icon('arrow-up-right')}
             </a>
+            <button id="theme-switch" type="button" aria-label="Switch to dark mode">
+                <span class="symbol" aria-hidden="true"></span>
+            </button>
         </header>
-    """)
+        <script>{(ASSETS / "theme.js").read_text()}</script>
+    """, unsafe_allow_javascript=True)
 
 
 def main():
