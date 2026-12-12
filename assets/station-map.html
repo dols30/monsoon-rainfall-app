@@ -1,10 +1,13 @@
 <section class="explore-card station-picker" aria-label="Explore Nepal weather stations">
   <div class="explore-info">
-    <h2 class="explore-title">Weather stations</h2>
+    <label>Find a station
+      <input type="search" placeholder="Search by city" autocomplete="off">
+    </label>
+    <span class="no-results" role="status" hidden>No matching station.</span>
     <div class="selected-station-box">
       <div class="station-indicator">
         <span class="station-dot">●</span>
-        <strong data-selected aria-live="polite">Kathmandu</strong>
+        <strong data-selected aria-live="polite"></strong>
       </div>
       <span class="station-sublabel">Selected station</span>
     </div>
@@ -26,14 +29,19 @@
           <g data-stations></g>
         </g>
       </svg>
+      <div class="zoom">
+        <button type="button" data-zoom="out" aria-label="Zoom out" title="Zoom out">−</button>
+        <button type="button" data-zoom="reset" aria-label="Reset zoom" title="Reset zoom">1×</button>
+        <button type="button" data-zoom="in" aria-label="Zoom in on selected station" title="Zoom in on selected station">+</button>
+      </div>
       <div class="north" aria-hidden="true">N<br>↑</div>
     </div>
     <div class="map-footer-row">
-      <span><span data-count>11 stations</span></span>
+      <span data-count></span>
       <span>City locations are approximate</span>
     </div>
     <div class="mobile-stations" aria-label="Choose a city"></div>
-    <div class="no-results" role="status" hidden>No matching station.</div>
+
   </div>
 </section>
 
