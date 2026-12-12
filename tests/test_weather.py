@@ -66,3 +66,24 @@ def test_button_fills_the_form(monkeypatch):
     at.button(key="autofill").click().run()
     assert not at.exception and at.session_state["MaxTemp"] == 30.0
     assert "Filled from Open-Meteo" in at.success[0].value
+
+
+def test_imported_readings_show_their_origin_until_reset(monkeypatch):
+    readings = {field.name: field.default for field in FIELDS}
+    monkeypatch.setattr(weather, "fetch_day", lambda location, day: readings)
+    app = AppTest.from_file(str(APP), default_timeout=60).run()
+
+    def has_note(text):
+        return any(text in element.proto.body for element in app.get("html"))
+
+    assert has_note("Example readings")
+    app.button(key="autofill").click().run()
+    app.number_input(key="MaxTemp").set_value(31.0).run()
+    assert has_note("Edited Open-Meteo readings")
+    app.selectbox(key="location").select("Pokhara").run()
+    assert has_note("Imported for Kathmandu")
+    assert app.number_input(key="MaxTemp").value == 31.0
+    app.button(key="reset").click().run()
+    assert has_note("Example readings")
+    assert app.selectbox(key="location").value == "Pokhara"
+    assert not app.exception

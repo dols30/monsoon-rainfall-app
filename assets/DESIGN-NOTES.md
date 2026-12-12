@@ -11,9 +11,11 @@
 
 ## Design choices
 
-The interface is a forecast tool, not a marketing page. Station, date, measurements, and the result are the main content. The map is an optional station selector. Measurements remain grouped into four tabs. Example values and the 3 PM Nepal cutoff are explained beside the inputs. Forecast results always show the station and forecast date; changing observations makes the result stale rather than leaving an old probability visible.
+The station and observation date identify the input day. The forecast panel shows the following day. The four measurement tabs keep related inputs in pairs, with units visible above each value. An inline note distinguishes examples, imported readings and edited imports. Changing station or date keeps the measurements and flags a mismatched import. Changing observations or replacing the model hides the previous probability, download and map result.
 
-The previous design used oversized condensed typography, green backgrounds, numbered labels, and slogan copy. These are replaced with the native Apple system font stack, neutral silver surfaces, graphite text, a single muted blue accent, sentence-case headings, and functional copy. Radius scale: 7 px segmented selection, 10 px inputs/buttons, 18 px forecast panel. Motion is limited to click feedback and probability updates. Design variance 4, motion intensity 3, density 5; the product workflow takes priority over marketing-page conventions in the Taste skill.
+The worksheet and forecast sit side by side above 920 px. On smaller screens, the result follows the controls and scrolls into view on submission. The station map stays open below the forecast, with a city search, zoom controls and a button list on small screens. Station selection works from the dropdown, map or list.
+
+The palette uses a white canvas, navy text and one blue accent for primary actions and selection. Controls have 10 px corners. Only the forecast and map need larger surfaces. The next-day result uses the available height of the worksheet, with light and dark overlays for legibility against the mountain image. Motion is limited to interaction feedback. Design variance 5, motion intensity 2, density 5.
 
 ## Assets
 
@@ -23,8 +25,8 @@ Final generation prompt:
 
 > Use case: photorealistic-natural. Asset type: scenic background for a Nepal rainfall web application, not a UI mockup. Create a wide landscape photograph of distant Himalayan mountain ridges under a spacious cloudy sky, slate blue mountains, silver-white atmospheric cloud layers, muted cool gray-blue palette. Mountains occupy only bottom third, calm open clouded sky fills upper two thirds. Soft natural overcast daylight, sophisticated realistic editorial landscape photography, delicate atmospheric depth. No green scenery, no neon, no dramatic glow, no people, no text, no logos. Landscape 3:2 composition.
 
-Cloud, sun, and rain icons are from Tabler Icons (MIT), with a consistent muted blue stroke. See TABLER-ICONS-LICENSE.txt. The existing Nepal map attribution remains in MAP-SOURCES.md.
+Interface icons come from Tabler Icons (MIT). The app loads them locally as CSS masks to inherit the text color. See TABLER-ICONS-LICENSE.txt and MAP-SOURCES.md for attribution.
 
 ## Appearance and readability
 
-The interface uses a fixed white appearance, including when the operating system is in dark mode. Typography uses -apple-system and BlinkMacSystemFont, resolving to the native San Francisco font on supported Apple devices, with Helvetica Neue and sans-serif fallbacks. Supporting text has a 14 px minimum, readings use 16 px, and captions have full opacity. Narrow screens stack input columns rather than shrinking their labels.
+The Streamlit theme stays light across operating system preferences. Native system fonts, tabular figures and 16 px inputs keep readings legible. On phones, tab icons move above their labels. At the narrowest widths, station and date stack while related measurements stay paired.

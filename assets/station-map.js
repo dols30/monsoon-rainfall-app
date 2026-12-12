@@ -47,7 +47,7 @@ export default function ({ parentElement, data, setTriggerValue }) {
   if (subLabel) {
     const f = data?.forecast;
     subLabel.textContent = f && f.location === data.selected
-      ? `Forecast: ${f.rain ? "rain" : "no rain"}, ${Math.round(f.probability * 100)}% chance of rain`
+      ? `${(f.probability * 100).toFixed(1)}% chance of rain`
       : "Selected station";
   }
 
@@ -58,8 +58,10 @@ export default function ({ parentElement, data, setTriggerValue }) {
   if (mobile) mobile.replaceChildren();
 
   function choose(name) {
+    if (name === data.selected) return;
     const sel = root.querySelector("[data-selected]");
     if (sel) sel.textContent = name;
+    if (subLabel) subLabel.textContent = "Selected station";
     root.querySelectorAll("[data-station]").forEach(element => {
       element.setAttribute("aria-pressed", String(element.dataset.station === name));
     });
@@ -79,8 +81,8 @@ export default function ({ parentElement, data, setTriggerValue }) {
         "aria-label": result ? `Select ${station.name}. Forecast: ${result.rain ? "rain" : "no rain"}, ${percent} percent chance of rain.` : `Select ${station.name}`,
         "aria-pressed": String(selected), "data-station": station.name,
       });
-      const labelWidth = station.name.length * 11 + (result ? 84 : 0);
-      const left = Math.min(-20, dx < 0 ? dx - labelWidth : dx);
+      const labelWidth = station.name.length * 9;
+      const left = Math.min(-16, dx < 0 ? dx - labelWidth : dx);
       const right = Math.max(20, dx < 0 ? dx : dx + labelWidth);
       const top = Math.min(-20, dy - 20);
       const bottom = Math.max(20, dy + 6);
@@ -93,11 +95,6 @@ export default function ({ parentElement, data, setTriggerValue }) {
         x: dx, y: dy, class: "city-label", "text-anchor": dx < 0 ? "end" : "start",
       });
       label.textContent = station.name;
-      if (result) {
-        const tag = svgElement("tspan", { class: "result-tag", dx: 8 });
-        tag.textContent = `${percent}% rain`;
-        label.append(tag);
-      }
       marker.append(label);
       marker.onclick = () => choose(station.name);
       marker.onkeydown = event => {
@@ -120,6 +117,7 @@ export default function ({ parentElement, data, setTriggerValue }) {
     });
   }
 
+  let zoom = Number(root.dataset.zoom || 1);
   const search = root.querySelector('input[type="search"]');
   if (search) {
     if (root.dataset.selected !== data.selected) {
@@ -138,11 +136,14 @@ export default function ({ parentElement, data, setTriggerValue }) {
       const noResults = root.querySelector(".no-results");
       if (noResults) noResults.hidden = count > 0;
     }
-    search.oninput = filterStations;
+    search.oninput = () => {
+      zoom = 1;
+      applyZoom();
+      filterStations();
+    };
     filterStations();
   }
 
-  let zoom = Number(root.dataset.zoom || 1);
   function applyZoom() {
     const mapLayer = root.querySelector("[data-map-layer]");
     if (!mapLayer) return;
@@ -150,6 +151,9 @@ export default function ({ parentElement, data, setTriggerValue }) {
     const [x, y] = station ? project(station.coordinates) : [480, 225];
     mapLayer.setAttribute("transform", zoom === 1 ? "" : `translate(480 225) scale(${zoom}) translate(${-x} ${-y})`);
     root.dataset.zoom = zoom;
+    const reset = root.querySelector('[data-zoom="reset"]');
+    reset.textContent = zoom + "×";
+    reset.disabled = zoom === 1;
     const zoomIn = root.querySelector('[data-zoom="in"]');
     if (zoomIn) zoomIn.disabled = zoom >= 2.5;
     const zoomOut = root.querySelector('[data-zoom="out"]');
